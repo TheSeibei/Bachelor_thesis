@@ -14,13 +14,9 @@ The thickness fields were subsequently applied to the surface meshes using Blend
 
 \section{Physical Prototype}\label{sec:prototype}
 
-The resulting solid model was successfully manufactured using \gls{fdm} with flexible \gls{tpu}60A filament.
+The resulting solid model was successfully manufactured using \gls{fdm} with flexible \gls{tpu}60A filament. The manufacturing process required several iterations to obtain a satisfactory result. Some attempts encountered problems related to filament clogging, insufficient support density, and difficulties removing support structures without damaging the printed leaflets. The final manufacturing approach used \gls{pla} support structures in combination with \gls{tpu}60A for the valve itself. This allowed the support material to be removed while retaining the printed leaflet geometry. The completed prototype retained the intended opening between the leaflets. Following the removal of support material and excess filament, the underside of the printed structure exhibited a smooth surface.
 
-The manufacturing process required several iterations to obtain a satisfactory result. Some attempts encountered problems related to filament clogging, insufficient support density, and difficulties removing support structures without damaging the printed leaflets. The final manufacturing approach used \gls{pla} support structures in combination with \gls{tpu}60A for the valve itself. This allowed the support material to be removed while retaining the printed leaflet geometry.
-
-The completed prototype retained the intended opening between the leaflets. Following the removal of support material and excess filament, the underside of the printed structure exhibited a smooth surface.
-
-Figure~\ref{fig:completed_print} shows the completed physical prototype of the mitral valve from the top and bottom views. It can clearly be seen as well that the support structures were successfully removed, leaving the intended geometry intact. The leaflet surfaces appear smooth and continuous --- by the standards of unaltered \gls{fdm} prints.
+Figure~\ref{fig:completed_print} shows the completed physical prototype of the mitral valve from the top and bottom views. It can clearly be seen as well that the support structures were successfully removed, leaving the intended geometry intact. The leaflet surfaces appear smooth and continuous --- by the standards of unaltered \gls{fdm} prints. The successful fabrication demonstrates that the reconstructed geometry could be transferred into a physical model using an accessible \gls{fdm} printing process and a flexible thermoplastic material.
 
 \begin{figure}[ht]
   \centering
@@ -29,39 +25,27 @@ Figure~\ref{fig:completed_print} shows the completed physical prototype of the m
   \label{fig:completed_print}
 \end{figure}
 
-The successful fabrication demonstrates that the reconstructed geometry could be transferred into a physical model using an accessible \gls{fdm} printing process and a flexible thermoplastic material.
-
 \section{Qualitative Ultrasound Assessment by Siemens Healthineers}\label{sec:assessment}
 
-Following manufacturing, the physical prototype was provided to Siemens Healthineers for evaluation by clinical specialists.
+Following manufacturing, the physical prototype was provided to Siemens Healthineers for evaluation by a clinical specialist. The feedback was provided by a clinical engineer and hybrid sonographer stationed in Vienna. In their response, they confirmed that the newly printed valve was clearly visible using ultrasound imaging and described it as "nicely scannable. "
 
-The feedback was provided by a clinical expert stationed in Vienna. In their response, they confirmed that the newly printed valve was clearly visible using ultrasound imaging and described it as "nicely scannable".
-
-A relatively thick layer of ultrasound gel --- approximately 5 cm --- was applied to the surface of the valve before scanning using the \emph{ACUSON Sequoia Ultrasound System}. The thicker viscosity of the gel provides better acoustic similarity to soft biological tissue over plain water as a medium for the ultrasound waves. Photographs of the ultrasound equipment display were provided alongside this feedback. These photographs show the ultrasound images obtained during the examination of the physical prototype and serve as qualitative evidence of its visibility in ultrasound imaging.
-
-Figure~\ref{fig:ultrasound_scans} presents the photographs provided by Siemens Healthineers, displaying the valve appearing on the ultrasound images.
+A relatively thick layer of ultrasound gel --- approximately 5 cm --- was applied to the surface of the valve before scanning using an ultrasound scanning machine (\emph{ACUSON Sequoia Ultrasound System}). The thicker viscosity of the gel provides better acoustic similarity to soft biological tissue over plain water as a medium for the ultrasound waves. Photographs of the ultrasound equipment display were provided alongside this feedback. These photographs show the ultrasound images obtained during the examination of the physical prototype and serve as qualitative evidence of its visibility in ultrasound imaging. Figure~\ref{fig:ultrasound_scans} presents the photographs provided by Siemens Healthineers, displaying the valve appearing on the ultrasound images.
 
 \begin{figure}[ht]
   \centering
   \includegraphics[width=0.75\linewidth]{graphics/ultrasound_scans.png}
-  \caption{Pictures of the valve appearing on ultrasound images taken by Dr. techn. Alexey Karimov while evaluating the prototype using the \emph{ACUSON Sequoia Ultrasound System}}
+  \caption{Pictures of the valve appearing on ultrasound images while evaluating the prototype using the \emph{ACUSON Sequoia Ultrasound System} at Siemens Healthineers. \textit{Setup documentation pictures taken by Dr. techn. Alexey Karimov.}}
   \label{fig:ultrasound_scans}
 \end{figure}
 
 The feedback indicates that the manufactured valve can be visualized using ultrasound equipment. This is an important initial result, as ultrasound visibility represents a fundamental requirement for the intended application of the model as part of a physical ultrasound phantom. This suggests that the valve can be used in larger phantom systems, e.g., in combination with the cardiac chamber phantom which is being developed in parallel by fellow student \textit{Peter Machoritsch} at the Technical University of Vienna. Ideally, we would like to integrate the entire heart, including the valves, into a single phantom system filled with ultrasound gel. However, we are facing some time constraints here.
 
-However, the assessment was qualitative. The clinical expert did deem it appropriate and plausible in appearance, but no quantitative measurements of acoustic properties, image contrast, signal intensity, or similarity to biological valve tissue were provided. Furthermore, the photographs document the appearance of the structure on the ultrasound display but do not establish the accuracy of its reconstructed thickness.
+However, the assessment was qualitative. The clinical expert did deem it appropriate and plausible in appearance, but no quantitative measurements of acoustic properties, image contrast, signal intensity, or similarity to biological valve tissue were provided. Furthermore, the photographs document the appearance of the structure on the ultrasound display but do not establish the accuracy of its reconstructed thickness. Formal testing could include comparisons with actual biological tissue similar to human cardiac structures, e.g. porcine tissue \cite{lelovas2014comparative}, or with a reference phantom with known acoustic properties. Such testing could provide a more comprehensive evaluation of the prototype's performance in ultrasound imaging and its suitability for use in training, procedural planning, and device testing. Hemodynamic testing can only be performed once the valve is integrated into a larger phantom system.
 
 \section{Evaluation of the Developed Pipeline}\label{sec:evaluation}
 Considering the results of the reconstruction, manufacturing, and external evaluation, the developed pipeline achieved its principal technical objectives.
 
-The initial volumetric ultrasound dataset and unthickened leaflet meshes were successfully combined to reconstruct a solid mitral valve model with spatially varying thickness. The resulting geometry was suitable for additive manufacturing and could be fabricated using flexible \gls{tpu} material.
-
-Furthermore, the initial ultrasound assessment performed by Siemens Healthineers confirmed that the resulting physical prototype was visible using ultrasound imaging.
-
-These findings demonstrate the feasibility of the proposed workflow, from volumetric ultrasound data to a manufactured valve prototype that can be visualized with ultrasound.
-
-Nevertheless, the results should be interpreted within the scope of the conducted evaluation. The reconstructed thickness distribution was not independently compared against a physical reference measurement, and the ultrasound assessment did not include quantitative acoustic characterization. The prototype therefore represents a successfully manufactured and ultrasound-visible model, rather than a fully validated reproduction of the acoustic and mechanical properties of a biologically accurate mitral valve.
+The initial volumetric ultrasound dataset and unthickened leaflet meshes were successfully combined to reconstruct a solid mitral valve model with spatially varying thickness. The resulting geometry was suitable for additive manufacturing and could be fabricated using flexible \gls{tpu} material. Furthermore, the initial ultrasound assessment performed by Siemens Healthineers confirmed that the resulting physical prototype was visible using ultrasound imaging. These findings demonstrate the feasibility of the proposed workflow, from volumetric ultrasound data to a manufactured valve prototype that can be visualized with ultrasound. Nevertheless, the results should be interpreted within the scope of the conducted evaluation. The reconstructed thickness distribution was not independently compared against a physical reference measurement, and the ultrasound assessment did not include quantitative acoustic characterization. The prototype therefore represents a successfully manufactured and ultrasound-visible model, rather than a fully validated reproduction of the acoustic and mechanical properties of a biologically accurate mitral valve.
 
 \section{Implications and Future Use-Cases}\label{sec:use_cases}
 
