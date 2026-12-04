@@ -23,10 +23,10 @@ the single surface into a closed solid.
   \label{fig:schematic}
 \end{figure}
 
-I did not use a single program to perform these steps, as no single tool performs well at
+I did not use a single software to perform these steps, as no single tool performs well at
 every part. Instead the work is split across three platforms and six major steps --- also denoted in Figure~\ref{fig:schematic}: MeVisLab \cite{mevislab} and Blender \cite{blender} are used to load
-and prepare the volume and mesh (Step 1 described in Section~\ref{sec:input}), 3D~Slicer \cite{fedorov20123d} is used to align the mesh with the volume (Step 2 in Section~\ref{sec:align}) and to take the thickness measurements (Step 3 Section~\ref{sec:measure}), and Blender is used to interpolate the
-measurements over the mesh (Step 4 Section~\ref{sec:interp}) and build the solid (Step 5 Section~\ref{sec:solid}). This solid is then printed to provide a physical model (Step 6 Section~\ref{sec:print}). Minor procedures, mainly the
+and prepare the volume and mesh (Step 1 described in Section~\ref{sec:input}), 3D~Slicer \cite{fedorov20123d} is used to align the mesh with the volume (Step 2 in Section~\ref{sec:align}) and to take the thickness measurements (Step 3 in Section~\ref{sec:measure}), and Blender is used to interpolate the
+measurements over the mesh (Step 4 in Section~\ref{sec:interp}) and build the solid (Step 5 in Section~\ref{sec:solid}). This solid is then printed to provide a physical model (Step 6 in Section~\ref{sec:print}). Minor procedures, mainly the
 interpolation, I have implemented with short Python scripts using the NumPy library \cite{harris2020array}. The following sections describe each part and why
 each choice was made and not one of the other possible ones.
 
@@ -68,7 +68,7 @@ method.
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.75\linewidth]{graphics/distance_field_workflow.jpg}
-  \caption{(A) Original ultrasound image. (B) Ultrasound image with a threshold set at >0.2. (C) Ultrasound image after the Euclidean Distance Transform. (D) Mesh mapped onto the Euclidean Distance Transformed image --- all images captured from an identical slice.}
+  \caption{(A) Original ultrasound image. (B) Ultrasound image with a threshold set at >0.2. (C) Ultrasound image after the Euclidean Distance Transform. (D) Mesh mapped onto the Euclidean Distance Transformed image --- all images captured from an identical slice. \textit{Data provided by Siemens Healthineers.}}
   \label{fig:EDT}
 \end{figure}
 
