@@ -32,7 +32,7 @@ each choice was made and not one of the other possible ones.
 
 \section{Input Data}\label{sec:input}
 
-The first input is the volumetric scan. The pseudonymised imaging data was acquired from a patient with mitral regurgitation. The malfunction in the valve was deliberately kept within the data to ensure that the resulting phantom is clinically relevant and can be used, e.g., for flow simulations of a patient specific diseased mitral valve. It is a \gls{3d} grayscale field where bright
+The first input is the volumetric scan. The pseudonymized imaging data was acquired from a patient with mitral regurgitation. The malfunction in the valve was deliberately kept within the data to ensure that the resulting phantom is clinically relevant and can be used, e.g., for flow simulations of a patient-specific diseased mitral valve. It is a \gls{3d} grayscale field where bright
 voxels roughly correspond to tissue and dark voxels to the surrounding space. It
 contains the leaflets with their real thickness, but this thickness is only
 present as a bright band in the image and not as a number or a shape that can be
@@ -50,7 +50,7 @@ of a thin structure can either be a \emph{midsurface}, sitting in the middle
 between the two walls, or a \emph{boundary surface}, sitting on one side. If it
 is a midsurface, the real thickness is split evenly on both sides of it. If it is
 a boundary surface, the whole thickness sits on one side only. Misinterpreting this
-would make all thickness values off by a factor of two. To help visualize this a schmematic is shown in Figure~\ref{fig:surface_meshes}. The dashed line represents where the mesh is positioned while the colored area represents the leaflet tissue. In (A) the mesh is in the middle of the leaflet, so the thickness is split evenly on both sides. In (B) the mesh is on one side of the leaflet, so the full thickness is added to that side.
+would make all thickness values off by a factor of two. To help visualize this, a schematic is shown in Figure~\ref{fig:surface_meshes}. The dashed line represents where the mesh is positioned while the colored area represents the leaflet tissue. In (A) the mesh is in the middle of the leaflet, so the thickness is split evenly on both sides. In (B) the mesh is on one side of the leaflet, so the full thickness is added to that side.
 
 \begin{figure}[htbp]
     \centering
@@ -64,7 +64,7 @@ would make all thickness values off by a factor of two. To help visualize this a
         \includegraphics[width=\linewidth]{graphics/boundarymesh.png}
         \caption{Topside or Underside Mesh}
     \end{subfigure}
-    \caption{Schematic illustrations the different cases of surface meshes. The colorized area being the leaflet tissue and the dashed line representing the mesh position. (A) A midsurface mesh sits in the middle of the leaflet, and the thickness is split evenly on both sides. (B) A boundary surface mesh sits on one side of the leaflet, and the full thickness is added to that side.}
+    \caption{Schematic illustrations of the different cases of surface meshes. The colorized area being the leaflet tissue and the dashed line representing the mesh position. (A) A midsurface mesh sits in the middle of the leaflet, and the thickness is split evenly on both sides. (B) A boundary surface mesh sits on one side of the leaflet, and the full thickness is added to that side.}
     \label{fig:surface_meshes}
 \end{figure}
 
@@ -88,15 +88,13 @@ In this work, thickness refers to the physical thickness of the leaflet tissue, 
 
 The initial concept for the pipeline was to compute the thickness fully automatically with a distance
 transform. The steps would be as depicted in Figure~\ref{fig:EDT}: turn the unaltered volume (A) into a binary mask (B), where material
-is~1 and everything else is~0, and then run a distance transform on that mask. A
-distance transform gives, for every inside voxel, the distance to the nearest
-background voxel, in other words the distance to the closest wall resulting in image (C) \cite{edMorphologyDistance}. In the middle
+is~1 and everything else is~0, and then run a distance transform on that mask. A distance transform gives the distance from every voxel inside the segmented region to the nearest background voxel. In other words, it determines the distance to the closest tissue boundary, as shown in image (C). \cite{edMorphologyDistance}. In the middle
 of a leaflet, that distance is half the local thickness, so the thickness could
 in principle be read off as two times the distance value. This was set up in
 MeVisLab using an \texttt{OpenVDBLoad} module to load the volume, a
 \texttt{Threshold} module to make the binary mask (values above about 0.2 set to~1,
 everything else to~0 as I chose to treat intensities of ~0.2 and above as tissue as this offered a decent amount of area to take measurements from but would also not overestimate on tissue which clearly was not part of the mitral valve), and a \texttt{EuclideanDistanceTransform} module in \gls{3d}
-mode to produce the distance field. Visible in image (D) the mesh is not a midsurface as it is positioned on the underside.
+mode to produce the distance field. Visible in image (D), the mesh is not a midsurface as it is positioned on the underside.
 
 The reason this idea is promising is that it is automatic and dense: it would
 give a thickness value everywhere on the leaflet at once, without any manual
@@ -129,9 +127,9 @@ that separates material from background and given the noisy volume this separati
 especially noisy region in the center of the valve as can be seen in image (B). The highlighted region marks the area where the valve is meant to be but due to severe noise it cannot be identified. A single fixed threshold
 applied to the whole volume turns that noise into false geometry, especially in noisy regions, and there would be no simple way to reliably tell noise from tissue after thresholding. Changing the threshold does not solve the issue since lowering it would result in possibly more continuous regions but also artifacts not actually within the leaflets therefore resulting in larger thickness readings than the true value. Increasing the threshold results in even less surface area to measure from. Resolving these difficulties with preprocessing and interpolation would be possible to some extent but again add several steps to the entire pipeline.
 
-Taken together, these points describe a method that would contain a lot of parameters and numbers that could not be reliably validated. For the extent of this thesis, a dense automatic result that cannot be verified in a reasonable manner of time is less desirable than a smaller set of values
+Taken together, these points describe a method that would contain a lot of parameters and numbers that could not be reliably validated. For the extent of this thesis, a dense automatic result that cannot be verified within a reasonable amount of time is less desirable than a smaller set of values
 that can. Even if an automated pipeline could generate thickness values across the entire leaflet, these results would still require manual verification. Given the noise and inconsistent visibility of the leaflet boundaries in the ultrasound volume, this verification would involve manually identifying suitable measurement locations and checking whether the detected boundaries correspond to actual tissue. Consequently, the advantage of fully automated measurements would be limited, while introducing additional processing steps and parameters. This is the reason I chose to measure the thickness manually at a
-limited number of well-imaged locations instead of going beyond the projects scope. This, however, only
+limited number of well-imaged locations instead of going beyond the project's scope. This, however, only
 works if the mesh is correctly placed inside the volume, so the first step before
 measuring was to align the two entities.
 
@@ -142,10 +140,9 @@ described in Section~\ref{sec:measure}, the thickness is measured along lines
 perpendicular to the mesh surface. If the mesh is offset, those
 perpendicular lines start offset, and the measurement is not precise.
 So the mesh and the volume had to be brought into the same coordinate frame
-first. Before performing any geometric operations in Blender, all input data was uniformly scaled up by 750 \% to closely match the scale of actual reference valve sizes \cite{dwivedi2014reference}. This initial upscaling was applied in order to improve numerical precision during computational and transformation steps within Blender's modeling environment (as further discussed in Section~\ref{sec:interp}) and resolved export scaling issues I encountered, ensuring the resulting \gls{stl} file imported at a realistic scale in the \gls{3d}-printing slicing software. This is not proposed as a general scaling factor for other datasets as in an ideal scenario the mesh and volume are at the right scale. Taking into account that the scaling could have been off by a factor of 100 as perhaps there was a miscommunication in metric units (centimeters and meters) between the slicing-software and the modeling environment upscaling by 750 \% seemed reasonable and was ultimately chosen as this resolved in a similar scale as the reference values for valve sizes determined by Dwivedi et al. \cite{dwivedi2014reference}. The scaling can be changed to create a differently sized model. Furthermore this uniform scaling is fully tolerable for the valve model, as its final absolute dimensions are ultimately constrained by the physical dimensions of the ventricular chambers developed by Machoritsch, allowing the valve's scale to be quickly adjusted accordingly prior to final production.
+first. Before performing any geometric operations in Blender, all input data was uniformly scaled up by 750 \% to closely match the scale of actual reference valve sizes \cite{dwivedi2014reference}. This initial upscaling was applied in order to improve numerical precision during computational and transformation steps within Blender's modeling environment (as further discussed in Section~\ref{sec:interp}) and resolved export scaling issues I encountered, ensuring the resulting \gls{stl} file imported at a realistic scale in the \gls{3d}-printing slicing software. This is not proposed as a general scaling factor for other datasets as in an ideal scenario the mesh and volume are at the right scale. Taking into account that the scaling could have been off by a factor of 100 as perhaps there was a miscommunication in metric units (centimeters and meters) between the slicing software and the modeling environment upscaling by 750 \% seemed reasonable and was ultimately chosen as it produced dimensions comparable to the published reference values for valve sizes determined by Dwivedi et al. \cite{dwivedi2014reference}. The scaling can be changed to create a differently sized model. Furthermore this uniform scaling is fully tolerable for the valve model, as its final absolute dimensions are ultimately constrained by the physical dimensions of the ventricular chambers developed by Machoritsch, allowing the valve's scale to be quickly adjusted accordingly prior to final production.
 
-Aligning the two by their shapes directly is difficult, because the leaflet
-surface is smooth and curved and offers no clear matching landmarks to neither decide on an aligning transformation nor to check if they are overlapping correctly. The latter being particularly crucial. Instead, I used a reference that all three programs can interpret correctly: the bounding
+Direct alignment based on the shapes is difficult because the smooth, curved leaflet surface provides no clear landmarks for determining the transformation or verifying whether the two datasets overlap correctly. The latter being particularly crucial. Instead, I used a reference that all three programs can interpret correctly: the bounding
 box. MeVisLab, 3D~Slicer and Blender each draw an axis-aligned bounding box
 around the volume, and this box is the same in all of them because it is derived
 from the same volume. Since everything was perfectly aligned in Blender I added 
@@ -180,9 +177,9 @@ for placing the two points achieving repeatability for the measurements.
 I did not determine the leaflet edges purely by eye, and I also chose not to
 threshold the whole volume, for the reasons given in
 Section~\ref{sec:recover}. Instead, I used a local intensity criterion, applied
-only at the spot being measured. As an acceptable trade-off, considering the available data and its quality, I again chose to treat intensities of ~0.2 and above as tissue for the same reason as mention in Section~\ref{sec:recover}. Each measurement line was placed perpendicular to the mesh surface at
+only at the spot being measured. As an acceptable trade-off, considering the available data and its quality, I again chose to treat intensities of ~0.2 and above as tissue for the same reasons as mention in Section~\ref{sec:recover}. Each measurement line was placed perpendicular to the mesh surface at
 the chosen location. Along that line, the measurement starts where the intensity
-first rises to~0.2 and ends where it falls back on or below~0.2, and the thickness is
+first rises to~0.2 and ends where the intensity drops to or below~0.2, and the thickness is
 the length of that span. This is the same kind of intensity criterion that the
 automatic approach would have used, but applying it locally, along a single line
 at a spot I had judged to be clean, avoids the problem of applying it to the whole
@@ -198,7 +195,7 @@ perpendicular measurements are not easy to obtain. The second is the thin outer 
 of the leaflet, at the edge of the mesh, where measurements were also difficult
 to take cleanly. In between these two problem regions the data is clearer, so
 most of the measurements were taken there, where the tissue band is well defined
-and the intensity rule can be applied with confidence. The resulting locations where measurements were taken are shown in Figure~\ref{fig:Valve_measurments} although the numbers in the figure do not correspond to the actual indexing of the measurements in Table~\ref{tab:measurements}. It should be mentioned that the aortic valve is shown as well in the figure and it was within the scope of the project to produce a model of the aortic valve too, but due to the poor quality of the ultrasound data around it there were hardly any areas where measurements could be taken. Therefore, the aortic valve was not included in the final model.
+and the intensity rule can be applied with confidence. The resulting locations where measurements were taken are shown in Figure~\ref{fig:Valve_measurments}, although the numbers in the figure do not correspond to the actual indexing of the measurements in Table~\ref{tab:measurements}. It should be mentioned that the aortic valve is shown as well in the figure and it was within the scope of the project to produce a model of the aortic valve too, but due to the poor quality of the ultrasound data around it there were hardly any areas where measurements could be taken. Therefore, the aortic valve was not included in the final model.
 
 \begin{figure}[ht]
   \centering
@@ -208,7 +205,7 @@ and the intensity rule can be applied with confidence. The resulting locations w
 \end{figure}
 
 For the two difficult regions I made a deliberate simplification rather than
-forcing measurements the data does not support. For the noisy center I sampled all
+forcing measurements that the data does not support. For the noisy center I sampled all
 the measurements I could obtain in this region and selected the
 median and treated the thickness across the whole center region as constant at
 that value. I did the same for the outer edge, selecting the median of the edge
@@ -250,7 +247,7 @@ I chose \gls{idw} over more advanced interpolation methods such as kriging or ra
 basis functions. With only a finite set of known values, the more
 advanced methods bring in extra assumptions and parameters that could not be
 checked with so little data. \Gls{idw}, in contrast, makes no assumption about an
-underlying function, works with irregularly placed values, simple and perfectly adequate in this case. For the power parameter, a value of two was used. This gives greater weight to nearby measurements while still providing a smooth transition between the measured points. The resulting assignment of thickness values to the mesh is shown in Figure~\ref{fig:blender_weight_paint}. The outer brim of the leaflet is shown in red as it has the maximum thickness, while the center of the leaflet, the thinnest part, is shown here in green which is roughly half of the maximum thickness and therefore not in blue, as blue would map to a thickness of zero. The transition between the two is smooth, as expected from the interpolation.
+underlying function, works with irregularly placed values, is simple to implement and perfectly adequate in this case. For the power parameter, a value of two was used. This gives greater weight to nearby measurements while still providing a smooth transition between the measured points. The resulting assignment of thickness values to the mesh is shown in Figure~\ref{fig:blender_weight_paint}. The outer brim of the leaflet is shown in red as it has the maximum thickness, while the center of the leaflet, the thinnest part, is shown here in green which is roughly half of the maximum thickness and therefore not in blue, as blue would map to a thickness of zero. The transition between the two is smooth, as expected from the interpolation.
 
 \begin{figure}[ht]
   \centering
@@ -259,7 +256,7 @@ underlying function, works with irregularly placed values, simple and perfectly 
   \label{fig:blender_weight_paint}
 \end{figure}
 
-The interpolation itself was carried out in Blender using a short Python script, as shown in Listing~\ref{lst:thickness_interpolation} and the values and coordinates as in Table~\ref{tab:measurements}. NumPy is used for the distance and weighted averaging calculations. For every vertex, the script computes the Euclidean distance to all measured points, determines the corresponding inverse-distance weights, and computes the weighted average of the measured thickness values. For every vertex the script computes the distances to
+The interpolation itself was carried out in Blender using a short Python script, as shown in Listing~\ref{lst:thickness_interpolation} and the values and coordinates as in Table~\ref{tab:measurements}. NumPy is used for the distance and weighted averaging calculations. For every vertex, the script computes the Euclidean distance to all measured points, determines the corresponding inverse-distance weights, and computes the weighted average of the measured thickness values. For every vertex, the script computes the distances to
 the known values, forms the weights, and takes the weighted average. The result
 is stored on the mesh as a per-vertex weight, called a vertex group in Blender.
 Before storing, the values are scaled to the range zero to one by dividing by the
@@ -303,7 +300,7 @@ the weight at that vertex multiplied by the modifier thickness.
 The extrusion is done in one direction only, which is why the check from
 Section~\ref{sec:input} was done. Because the mesh is the underside of
 the leaflet and not the midsurface, the whole thickness has to be added on one
-side, growing outward from the surface, rather than split half on each side. This
+side, growing outward from the surface, rather than being split equally on both side. This
 is also the concrete reason why the ``two times the distance'' rule from the
 distance-field idea in Section~\ref{sec:recover} would have been wrong for this
 data: a factor of two is only correct when the surface is the center, and here it
@@ -338,7 +335,7 @@ This resulted in a print using the desired material that appeared intact at firs
   \label{fig:failed_prints}
 \end{figure}
 
-However, there were concerns that the \gls{tpu} might not adhere sufficiently to the \gls{pva} supports during printing, potentially resulting in print defects in the model. Therefore, PLA supports were initially used instead. Ultimately, this proved to be the right choice for this particular application, as the \gls{pla} and \gls{tpu} adhered strongly enough to ensure a successful print while still allowing the valve to be easily peeled away from the support material after completion. As hoped, this resulted in a smooth underside. Furthermore, the gap within the valve opening was preserved. Although as for the print settings such as temperature, speed, retraction- and flow-rate, etc. all parameters were set as recommended by the filament manufacturer \cite{recreusFilamentFilaflex60} working with a highly flexible filament resulted in being tedious and required several attempts to produce a successful print. The \gls{tpu}60A was prone to clog inside the extruder which resulted in failed prints as the material could not be applied fast enough. An example of this is displayed in Figure~\ref{fig:failed_prints}. Notable slicer settings are listed in Table~\ref{tab:measurements}. The layer hight and nozzle diameter are fixed in this case as they are the standard parameters under the circumstances this printer is used for. Due to the nature of the thin structure of the model, an infill of 100 \% is applied automatically as the leaflets leave no room for infill. The brim is used to ensure that the model adheres to the print bed and does not detach during printing. The overhang threshold is set to 50° to ensure that support structures are generated for any overhanging parts of the model although decreasing it does not change the outcome as most of the structure is nearly parallel to the build plate. The support pattern is set to rectilinear and pattern spacing to 0.5 mm to provide the flexible material enough surface area to avoid collapsing. Rectilinear and closely spaced supports are the only parameters we had to experiment with to obtain good prints. There is no upper limit on the amount of support that can be set but a spacing of 0.5 mm allows the structure to be constructed true to the digital mesh without wasting unnecessary material. Finally, the wipe tower is enabled to ensure that any oozing filament from the TPU nozzle is cleaned off before printing the next layer. Not enabling it would result in the TPU nozzle leaving strands of filament on the print bed which would then be incorporated into the model and cause defects. The wipe tower is a small structure printed alongside the model that allows the nozzle to wipe off any excess filament before continuing with the print. This is especially important when printing with flexible filaments, as they tend to ooze more than rigid filaments \cite{prusa_stringing_oozing}.
+However, there were concerns that the \gls{tpu} might not adhere sufficiently to the \gls{pva} supports during printing, potentially resulting in print defects in the model. Therefore, PLA supports were initially used instead. Ultimately, this proved to be the right choice for this particular application, as the \gls{pla} and \gls{tpu} adhered strongly enough to ensure a successful print while still allowing the valve to be easily peeled away from the support material after completion. As hoped, this resulted in a smooth underside. Furthermore, the gap within the valve opening was preserved. Although as for the print settings such as temperature, speed, retraction- and flow-rate, etc. all parameters were set as recommended by the filament manufacturer \cite{recreusFilamentFilaflex60} working with a highly flexible filament resulted in being tedious and required several attempts to produce a successful print. The \gls{tpu}60A was prone to clog inside the extruder which resulted in failed prints as the material could not be applied fast enough. An example of this is displayed in Figure~\ref{fig:failed_prints}. Notable slicer settings are listed in Table~\ref{tab:settings}. The layer height and nozzle diameter are fixed in this case as these are the standard settings for the intended general use of this printer. Due to the nature of the thin structure of the model, an infill of 100 \% is applied automatically as the leaflets leave no room for infill. The brim is used to ensure that the model adheres to the print bed and does not detach during printing. The overhang threshold is set to 50° to ensure that support structures are generated for any overhanging parts of the model although decreasing it does not change the outcome as most of the structure is nearly parallel to the build plate. The support pattern is set to rectilinear and pattern spacing to 0.5 mm to provide the flexible material enough surface area to avoid collapsing. The support pattern and spacing were the only settings we had to adjust to obtain good prints. There is no upper limit on the amount of support that can be set but a spacing of 0.5 mm allows the structure to be constructed true to the digital mesh without wasting unnecessary material. Finally, the wipe tower is enabled to ensure that any oozing filament from the TPU nozzle is cleaned off before printing the next layer. Not enabling it would result in the TPU nozzle leaving strands of filament on the print bed which would then be incorporated into the model and cause defects.
 
 \begin{table}[htbp]
 \centering

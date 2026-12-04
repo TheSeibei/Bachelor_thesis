@@ -100,7 +100,7 @@
 
 % Required data.
 \setregnumber{12323843}
-\setdate{26}{11}{2026} % Set date with 3 arguments: {day}{month}{year}.
+\setdate{04}{12}{2026} % Set date with 3 arguments: {day}{month}{year}.
 \settitle{\thesistitle}{Achieving Realistic Ultrasound Phantoms of the Mitral Valve} % Sets English and German version of the title (both can be English or German). If your title contains commas, enclose it with additional curvy brackets (i.e., {{your title}}) or define it as a macro as done with \thesistitle.
 \setsubtitle{Thickness Reconstruction and Manufacturing of Leaflet Structures from Volumetric Ultrasound Data}{Thickness Reconstruction and Manufacturing of Leaflet Structures from Volumetric Ultrasound Data} % Sets English and German version of the subtitle (both can be English or German).
 
@@ -135,12 +135,24 @@
 \addstatementpage{english}  % Select 'english' for the English statement text.
 
 \begin{acknowledgements*}
-\todo{Enter your text here.}
+This thesis represents not only my work at the keyboard, but also a milestone in what is still the early stage of my academic career. Looking back, the knowledge I gained at TU Wien, combined with the experience I gathered in the time following my school graduation, constitutes a period in my life that I would not change in any way. The opportunities that arose were entirely unforeseen; in particular, having the chance to work on this project in collaboration with Siemens Healthineers is something for which I am truly grateful.
+
+I would like to take this opportunity to express my sincere thanks to my professor, Dr. Renata Raidou, and to Dr. Alexey Karimov from Siemens Healthineers, for their support. The guidance, patience, feedback, and great degree of flexibility they showed me exceeded anything I could have hoped for; their contributions were essential to the development of this thesis.
+
+I am also grateful to TU Wien, Siemens Healthineers, and the University of Vienna for providing the necessary resources. My special thanks go to Dr. Daniel Pahr from the University of Vienna, who assisted me with the practical implementation. Furthermore, I am grateful to everyone who participated in this research and generously shared their time and insights. Their contributions made this study possible.
+
+Finally, I would like to thank my parents, grandmothers, family, and friends for their encouragement, understanding, and support throughout my academic journey. Their motivation and belief in me helped me overcome challenges and reach this important milestone.
+
+I am especially grateful to my mom, \textbf{Celia}, who has never shown disinterest in what I do and has a seemingly endless source of love. My dad, \textbf{Werner}, is someone I can always count on for advice or turn to with a problem I am facing; he always has the time and energy to help me, and he does so unconditionally.
+
+I would also like to thank my employer, neighbor, and friend Niki for his trust and confidence in me. My thanks also go to Anastasia, Simon, Markus, Severin, as well as Alex, Peter, Hannah, Sandra, Lauren, and Maxime, for their support in my career, for helping shape me into the person I am, and for being the dearest friends I could have asked for over the last few years, as well as for the many more to come.
+
+Thank you all for being part of this journey.
 \end{acknowledgements*}
 
 \begin{abstract}
 \vspace{-0.1cm}
-The development of realistic, patient-specific cardiovascular phantoms requires accurate anatomical reconstruction and manufacturing methods that preserve the geometric properties of the structures being modelled. In particular, the spatial distribution of mitral valve leaflet thickness represents an important aspect of producing anatomically representative physical models as this affects the mechanical and acoustic properties of the valve.
+The development of realistic, patient-specific cardiovascular phantoms requires accurate anatomical reconstruction and manufacturing methods that preserve the geometric properties of the structures being modeled. In particular, the spatial distribution of mitral valve leaflet thickness represents an important aspect of producing anatomically representative physical models as this affects the mechanical and acoustic properties of the valve.
 
 This thesis presents a reconstruction and manufacturing pipeline for producing a three-dimensional printed mitral valve prototype with spatially varying leaflet thickness, derived from volumetric ultrasound data. The approach combines a volumetric ultrasound dataset with initially unthickened leaflet surface meshes. After aligning both datasets within a common coordinate system, leaflet thickness is recovered through manually guided measurements at locations where the tissue boundaries can be reliably identified. At each location, the thickness is determined perpendicular to the leaflet surface, using a local image-intensity threshold to identify the tissue boundaries. To account for image regions with insufficient visibility, median thickness values are assigned to the central and outer brim regions. The resulting measurements are distributed across the leaflet surfaces using inverse distance weighting. The interpolated thickness distributions are subsequently transferred to the original meshes and converted into closed solid geometries. The reconstructed model is manufactured using fused deposition modeling with flexible thermoplastic polyurethane filament. Several manufacturing iterations have been conducted to address challenges related to material flexibility, support structures, and print quality. The resulting prototype has been subsequently evaluated by Siemens Healthineers using ultrasound imaging. Feedback from clinical personnel confirms that the printed valve is visible and scannable similar to real tissues using ultrasound equipment. Further qualitative evaluations of the acoustic properties can be conducted once the valve is integrated into a complete model.
 
@@ -176,7 +188,7 @@ The results demonstrate the feasibility of reconstructing spatially varying leaf
 % Declare the use of AI tools as mentioned in the statement of originality.
 % Use either the English aitools or the German kitools.
 \begin{aitools}
-Generative AI tools were used to assist in the work conducted for this thesis as well of the writing of the thesis document itself. OpenAI's ChatGPT (GPT-6.1 Sol Medium) was used to generate initial drafts for sections of the thesis to set an initial direction for the discussed topics but the contents and wording and subsequent writing were performed by the author. AI was also used to generate a illustration of the pipeline schematic in Figure~\ref{fig:schematic} as well as to assist in researching references for statements made in this thesis, which were checked by the author for suitability before inclusion. AI assistance was also provided for formatting and spelling correction of the document, however the actual phrasing and contents remained unaltered. 
+Generative AI tools were used to assist in the work conducted for this thesis as well of the writing of the thesis document itself. OpenAI's ChatGPT (GPT-6.1 Sol Medium) was used to generate initial drafts for sections of the thesis to set an initial direction for the discussed topics but the contents and wording and subsequent writing were performed by the author. AI was also used to generate an illustration of the pipeline schematic in Figure~\ref{fig:schematic} as well as to assist in researching references for statements made in this thesis, which were checked by the author for suitability before inclusion. AI assistance was also provided for formatting and spelling correction of the document, however the actual phrasing and contents remained unaltered. 
 \end{aitools}
 
 % Use an optional list of figures.
@@ -194,9 +206,10 @@ Generative AI tools were used to assist in the work conducted for this thesis as
 \printindex % Rerun build-thesis or build-all when removing the index through commenting.
 
 % Add a glossary.
+\clearpage
+\printglossaries % Rerun build-thesis or build-all when removing it through commenting.
 \phantomsection
 \addcontentsline{toc}{chapter}{Acronyms}
-\printglossaries % Rerun build-thesis or build-all when removing it through commenting.
 
 % Add a bibliography.
 \bibliographystyle{alpha} %ask: maybe change to {plain}
