@@ -9,7 +9,7 @@
 
 % Define convenience functions to use the author name and the thesis title in the PDF document properties.
 \newcommand{\authorname}{Sebastian Bolek} % The author name without titles.
-\newcommand{\thesistitle}{Towards Realistic Ultrasound Phantoms of the Mitral Valve} % The title of the thesis. The English version should be used, if it exists.
+\newcommand{\thesistitle}{Achieving Realistic Ultrasound Phantoms of the Mitral Valve} % The title of the thesis. The English version should be used, if it exists.
 
 % Create the XMP metadata file for the creation of PDF/A compatible documents.
 \begin{filecontents*}[overwrite]{\jobname.xmpdata}
@@ -99,7 +99,7 @@
 % Required data.
 \setregnumber{12323843}
 \setdate{26}{11}{2026} % Set date with 3 arguments: {day}{month}{year}.
-\settitle{\thesistitle}{Towards Realistic Ultrasound Phantoms of the Mitral Valve} % Sets English and German version of the title (both can be English or German). If your title contains commas, enclose it with additional curvy brackets (i.e., {{your title}}) or define it as a macro as done with \thesistitle.
+\settitle{\thesistitle}{Achieving Realistic Ultrasound Phantoms of the Mitral Valve} % Sets English and German version of the title (both can be English or German). If your title contains commas, enclose it with additional curvy brackets (i.e., {{your title}}) or define it as a macro as done with \thesistitle.
 \setsubtitle{Thickness Reconstruction and Manufacturing of Leaflet Structures from Volumetric Ultrasound Data}{Thickness Reconstruction and Manufacturing of Leaflet Structures from Volumetric Ultrasound Data} % Sets English and German version of the subtitle (both can be English or German).
 
 % Select the thesis type: bachelor / master / doctor.
@@ -137,11 +137,10 @@
 \end{acknowledgements*}
 
 \begin{abstract}
-The development of realistic, patient-specific cardiovascular phantoms requires accurate anatomical reconstruction and manufacturing methods that preserve the geometric properties of the structures being modelled. In particular, the spatial distribution of mitral valve leaflet thickness represents an important aspect of producing anatomically representative physical models.
+\vspace{-0.1cm}
+The development of realistic, patient-specific cardiovascular phantoms requires accurate anatomical reconstruction and manufacturing methods that preserve the geometric properties of the structures being modelled. In particular, the spatial distribution of mitral valve leaflet thickness represents an important aspect of producing anatomically representative physical models as this affects the mechanical and acoustic properties of the valve.
 
-This thesis presents a reconstruction and manufacturing pipeline for producing a three-dimensional printed mitral valve prototype with spatially varying leaflet thickness, derived from volumetric ultrasound data. The approach combines a volumetric ultrasound dataset with initially unthickened leaflet surface meshes. After aligning both datasets within a common coordinate system, leaflet thickness is recovered through manually guided measurements at locations where the tissue boundaries can be reliably identified. To account for image noise and regions with insufficient visibility, representative median values are assigned to the central and outer rim regions. The resulting measurements are distributed across the leaflet surfaces using inverse distance weighting. The interpolated thickness distributions are subsequently transferred to the original meshes and converted into closed solid geometries.
-
-The reconstructed model is manufactured using fused deposition modeling with flexible thermoplastic polyurethane filament. Several manufacturing iterations are conducted to address challenges related to material flexibility, support structures, and print quality. The resulting physical prototype was subsequently evaluated by Siemens Healthineers using ultrasound imaging. Feedback from clinical personnel confirms that the printed valve is visible and scannable using ultrasound equipment.
+This thesis presents a reconstruction and manufacturing pipeline for producing a three-dimensional printed mitral valve prototype with spatially varying leaflet thickness, derived from volumetric ultrasound data. The approach combines a volumetric ultrasound dataset with initially unthickened leaflet surface meshes. After aligning both datasets within a common coordinate system, leaflet thickness is recovered through manually guided measurements at locations where the tissue boundaries can be reliably identified. At each location, the thickness is determined perpendicular to the leaflet surface, using a local image-intensity threshold to identify the tissue boundaries. To account for image regions with insufficient visibility, median thickness values are assigned to the central and outer brim regions. The resulting measurements are distributed across the leaflet surfaces using inverse distance weighting. The interpolated thickness distributions are subsequently transferred to the original meshes and converted into closed solid geometries. The reconstructed model is manufactured using fused deposition modeling with flexible thermoplastic polyurethane filament. Several manufacturing iterations have been conducted to address challenges related to material flexibility, support structures, and print quality. The resulting prototype has been subsequently evaluated by Siemens Healthineers using ultrasound imaging. Feedback from clinical personnel confirms that the printed valve is visible and scannable similar to real tissues using ultrasound equipment. Further qualitative evaluations of the acoustic properties can be conducted once the valve is integrated into a complete model.
 
 The results demonstrate the feasibility of reconstructing spatially varying leaflet thickness from volumetric ultrasound data and transferring the resulting geometry into a physical, ultrasound-visible prototype. While the initial ultrasound assessment is encouraging, further quantitative evaluation is required to establish acoustic similarity to biological tissue and validate the reconstructed thickness distribution. The developed pipeline provides a foundation for the further development of patient-specific cardiovascular ultrasound phantoms.
 
