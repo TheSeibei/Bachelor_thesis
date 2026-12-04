@@ -50,7 +50,23 @@ of a thin structure can either be a \emph{midsurface}, sitting in the middle
 between the two walls, or a \emph{boundary surface}, sitting on one side. If it
 is a midsurface, the real thickness is split evenly on both sides of it. If it is
 a boundary surface, the whole thickness sits on one side only. Misinterpreting this
-would make all thickness values off by a factor of two.
+would make all thickness values off by a factor of two. To help visualize this a schmematic is shown in Figure~\ref{fig:surface_meshes}. The dashed line represents where the mesh is positioned while the colored area represents the leaflet tissue. In (A) the mesh is in the middle of the leaflet, so the thickness is split evenly on both sides. In (B) the mesh is on one side of the leaflet, so the full thickness is added to that side.
+
+\begin{figure}[htbp]
+    \centering
+
+    \begin{subfigure}{0.49\textwidth}
+        \includegraphics[width=\linewidth]{graphics/midsurfacemesh.png}
+        \caption{Midsurface Mesh}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.49\textwidth}
+        \includegraphics[width=\linewidth]{graphics/boundarymesh.png}
+        \caption{Topside or Underside Mesh}
+    \end{subfigure}
+    \caption{Schematic illustrations the different cases of surface meshes. The colorized area being the leaflet tissue and the dashed line representing the mesh position. (A) A midsurface mesh sits in the middle of the leaflet, and the thickness is split evenly on both sides. (B) A boundary surface mesh sits on one side of the leaflet, and the full thickness is added to that side.}
+    \label{fig:surface_meshes}
+\end{figure}
 
 To validate this, the mesh was placed next to the volume and a cross-section through
 a leaflet was examined. If the mesh were a midsurface, it would run through the
