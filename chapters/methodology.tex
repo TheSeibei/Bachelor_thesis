@@ -238,23 +238,37 @@ Section~\ref{sec:measure}.
 For the interpolation I chose \gls{idw} \cite{shepard1968two}. The idea is easy
 to state: each vertex is given a thickness that is a weighted average of the known
 values, and values that are closer to the vertex have more significance than ones further
-away. The weight of each value falls off with distance, following one over the
-distance raised to a power. A vertex located right next to a known value gets
-almost exactly that value, and a vertex halfway between two of them gets roughly
-their average. To help visualize this, a simple 2D example is shown in Figure~\ref{fig:idw}. The known values are the red dots, and the color gradient shows how the interpolated value changes across the space. The closer to a red dot, the more influence that value has on the interpolation. As set in Figure~\ref{fig:idw}, the actual power parameter $p$ used for the valve mapping is two, so the influence of a known value falls off with the square of the distance. The result is a smooth transition between the known values, and the interpolation is continuous across the whole space. Setting $p = 2$ is a conventional and common choice for \gls{idw} that provides a good balance between local influence and smoothness, which is suitable for the leaflet thickness mapping \cite{li2008review}.
+away. The weight of each value falls off with distance, following the inverse of the distance raised to a power. 
+
+Mathematically, the interpolated value at a point $\mathbf{x}$ is calculated as:
+
+\begin{equation}
+\hat{z}(\mathbf{x}) =
+\frac{\sum_{i=1}^{n} w_i z_i}
+{\sum_{i=1}^{n} w_i},
+\qquad
+w_i = \frac{1}{d(\mathbf{x},\mathbf{x}_i)^p}
+\label{eq:idw}
+\end{equation}
+
+where $n$ is the number of known values, $z_i$ is the known value at location $\mathbf{x}_i$, $w_i$ is the corresponding weight assigned to that value, and $d(\mathbf{x},\mathbf{x}_i)$ is the distance between the interpolation point $\mathbf{x}$ and the known location $\mathbf{x}_i$. The power parameter $p$ controls how strongly the influence of each known value decreases with distance.
 
 \begin{figure}[ht]
   \centering
-  \includegraphics[width=0.75\linewidth]{graphics/IDW_schematic.png}
-  \caption{Example of inverse distance weighting interpolation in 2D. The red dots represent known values, and the color gradient shows the interpolated values across the space. The power parameter $p$ is set to two, so the influence of a known value falls off with the square of the distance.}
+  \includegraphics[width=0.60\linewidth]{graphics/IDW_schematic.png}
+  \caption{Example of inverse distance weighting interpolation in 2D. The red dots represent known values, and the color gradient shows the interpolated values across the space. The power parameter is set to $p = 2$, so the influence of a known value falls off with the square of the distance.}
   \label{fig:idw}
 \end{figure}
+
+Therefore, a vertex located right next to a known value is assigned
+almost exactly that measurement, and a vertex halfway between two of them gets roughly
+their average. To help visualize this, a simple 2D example is shown in Figure~\ref{fig:idw}. The known values are the red dots, and the color gradient shows how the interpolated value changes across the space. The closer to a red dot, the more influence that value has on the interpolation. As set in Figure~\ref{fig:idw}, the actual power parameter used for the valve mapping is $p = 2$, so the influence of a known value falls off with the square of the distance. The result is a smooth transition between the known values, and the interpolation is continuous across the whole space. Setting $p = 2$ is a conventional and common choice for \gls{idw} that provides a good balance between local influence and smoothness, which is suitable for the leaflet thickness mapping \cite{li2008review}.
 
 I chose \gls{idw} over more advanced interpolation methods such as Kriging or radial
 basis functions. With only a finite set of known values, the more
 advanced methods bring in extra assumptions and parameters that could not be
-checked with so little data. \Gls{idw}, in contrast, makes no assumption about an
-underlying function, works with irregularly placed values, is simple to implement and perfectly adequate in this case. For the power parameter, a value of two was used. This gives greater weight to nearby measurements while still providing a smooth transition between the measured points. The resulting assignment of thickness values to the mesh is shown in Figure~\ref{fig:blender_weight_paint}. The outer brim of the leaflet is shown in red as it has the maximum thickness, while the center of the leaflet, the thinnest part, is shown here in green which is roughly half of the maximum thickness and therefore not in blue, as blue would map to a thickness of zero. The transition between the two is smooth, as expected from the interpolation.
+checked such a limited number of data points. \Gls{idw}, in contrast, makes no assumption about an
+underlying function, works with irregularly placed values, is simple to implement and perfectly adequate in this case. The resulting assignment of thickness values to the mesh is shown in Figure~\ref{fig:blender_weight_paint}. The outer brim of the leaflet is shown in red as it has the maximum thickness, while the center of the leaflet, the thinnest part is shown here in green, which is roughly half of the maximum thickness and therefore not in blue, as blue would map to a thickness of zero. The transition between the two is smooth, as expected from the interpolation.
 
 \begin{figure}[ht]
   \centering
