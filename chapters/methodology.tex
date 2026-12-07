@@ -241,9 +241,16 @@ values, and values that are closer to the vertex have more significance than one
 away. The weight of each value falls off with distance, following one over the
 distance raised to a power. A vertex located right next to a known value gets
 almost exactly that value, and a vertex halfway between two of them gets roughly
-their average.
+their average. To help visualize this, a simple 2D example is shown in Figure~\ref{fig:idw}. The known values are the red dots, and the color gradient shows how the interpolated value changes across the space. The closer to a red dot, the more influence that value has on the interpolation. As set in Figure~\ref{fig:idw}, the actual power parameter $p$ used for the valve mapping is two, so the influence of a known value falls off with the square of the distance. The result is a smooth transition between the known values, and the interpolation is continuous across the whole space. Setting $p = 2$ is a conventional and common choice for \gls{idw} that provides a good balance between local influence and smoothness, which is suitable for the leaflet thickness mapping \cite{li2008review}.
 
-I chose \gls{idw} over more advanced interpolation methods such as kriging or radial
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.75\linewidth]{graphics/IDW_schematic.png}
+  \caption{Example of inverse distance weighting interpolation in 2D. The red dots represent known values, and the color gradient shows the interpolated values across the space. The power parameter $p$ is set to two, so the influence of a known value falls off with the square of the distance.}
+  \label{fig:idw}
+\end{figure}
+
+I chose \gls{idw} over more advanced interpolation methods such as Kriging or radial
 basis functions. With only a finite set of known values, the more
 advanced methods bring in extra assumptions and parameters that could not be
 checked with so little data. \Gls{idw}, in contrast, makes no assumption about an
